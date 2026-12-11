@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.stockflow.PerformanceController" prefWidth="1000" prefHeight="760" stylesheets="@../../../style.css" style="-fx-background-color: #f4f7fb;">
+  <top>
+    <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #e1e7ef; -fx-border-width: 0 0 1 0;">
+      <padding><Insets top="18" right="24" bottom="16" left="24"/></padding>
+      <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button onAction="#handleHome" styleClass="secondary-button" contentDisplay="GRAPHIC_ONLY" prefWidth="48.0" prefHeight="40.0"><graphic><SVGPath content="M12 3.2 L2.4 12.1 L3.8 13.6 L5 12.5 L5 20.5 L10 20.5 L10 15.5 L14 15.5 L14 20.5 L19 20.5 L19 12.5 L20.2 13.6 L21.6 12.1 L19 9.7 L19 5.2 L16.6 5.2 L16.6 7.5 Z" styleClass="icon-solid" /></graphic><tooltip><Tooltip text="Home" /></tooltip></Button>
+        <VBox spacing="2">
+          <Label text="Sales Performance" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+          <Label text="A visual overview of your store's sales activity" style="-fx-font-size: 12px; -fx-text-fill: #6b7b91;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Sales History" onAction="#handleSalesHistory" styleClass="secondary-button"/>
+        <Button text="Export Report" onAction="#exportReport" styleClass="primary-button"/>
+        <Button text="Refresh" onAction="#refreshReport" styleClass="secondary-button"/>
+      </HBox>
+    </VBox>
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;" hbarPolicy="NEVER">
+      <content>
+        <VBox spacing="18">
+          <padding><Insets top="22" right="24" bottom="24" left="24"/></padding>
+          <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="OVERVIEW" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6b7b91;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lastUpdated" text="Updated just now" style="-fx-font-size: 11px; -fx-text-fill: #8290a3;"/>
+          </HBox>
+          <GridPane hgap="14" vgap="14">
+            <columnConstraints>
+              <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+              <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+              <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+              <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            </columnConstraints>
+            <VBox spacing="9" styleClass="metric-card" GridPane.columnIndex="0">
+              <HBox alignment="CENTER_LEFT" spacing="7"><Label text="₱" styleClass="metric-icon-green"/><Label text="TODAY'S SALES" styleClass="metric-caption"/></HBox>
+              <Label fx:id="todayTotal" text="₱0.00" styleClass="metric-value-green"/>
+              <Label text="Recorded for today" styleClass="metric-footnote"/>
+            </VBox>
+            <VBox spacing="9" styleClass="metric-card" GridPane.columnIndex="1">
+              <HBox alignment="CENTER_LEFT" spacing="7"><Label text="₱" styleClass="metric-icon-blue"/><Label text="THIS MONTH" styleClass="metric-caption"/></HBox>
+              <Label fx:id="monthTotal" text="₱0.00" styleClass="metric-value"/>
+              <Label text="Month-to-date revenue" styleClass="metric-footnote"/>
+            </VBox>
+            <VBox spacing="9" styleClass="metric-card" GridPane.columnIndex="2">
+              <HBox alignment="CENTER_LEFT" spacing="7"><Label text="#" styleClass="metric-icon-purple"/><Label text="TRANSACTIONS" styleClass="metric-caption"/></HBox>
+              <Label fx:id="transactionCount" text="0" styleClass="metric-value"/>
+              <Label text="All recorded sales" styleClass="metric-footnote"/>
+            </VBox>
+            <VBox spacing="9" styleClass="metric-card" GridPane.columnIndex="3">
+              <HBox alignment="CENTER_LEFT" spacing="7"><Label text="↗" styleClass="metric-icon-orange"/><Label text="AVERAGE SALE" styleClass="metric-caption"/></HBox>
+              <Label fx:id="averageSale" text="₱0.00" styleClass="metric-value"/>
+              <Label text="Average per transaction" styleClass="metric-footnote"/>
+            </VBox>
+          </GridPane>
+          <HBox spacing="16" alignment="TOP_LEFT">
+            <VBox spacing="12" styleClass="content-card" HBox.hgrow="ALWAYS" minWidth="450">
+              <HBox alignment="CENTER_LEFT" spacing="8">
+                <VBox spacing="3">
+                  <Label text="Best-selling products" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+                  <Label text="Ranked by units sold in recorded transactions" style="-fx-font-size: 11px; -fx-text-fill: #718096;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="TOP 10" styleClass="pill-label"/>
+              </HBox>
+              <TableView fx:id="bestSellerTable" prefHeight="300" VBox.vgrow="ALWAYS">
+                <columns>
+                  <TableColumn fx:id="rankColumn" text="#" prefWidth="55"/>
+                  <TableColumn fx:id="productColumn" text="Product" prefWidth="250"/>
+                  <TableColumn fx:id="unitsColumn" text="Units Sold" prefWidth="110"/>
+                </columns>
+              </TableView>
+              <Label fx:id="bestSellerNote" text="Complete a sale to populate product rankings." wrapText="true" style="-fx-text-fill: #718096; -fx-font-size: 11px;"/>
+            </VBox>
+            <VBox spacing="12" styleClass="content-card" prefWidth="300">
+              <Label text="Report details" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+              <Label text="Reporting period" styleClass="detail-caption"/>
+              <Label fx:id="periodLabel" text="Today and current month" styleClass="detail-value"/>
+              <Separator/>
+              <Label text="All-time recorded sales" styleClass="detail-caption"/>
+              <Label fx:id="allTimeTotal" text="₱0.00" styleClass="detail-value-large"/>
+              <Separator/>
+              <Label text="Data source" styleClass="detail-caption"/>
+              <Label text="Completed sales saved by StockPos" wrapText="true" styleClass="detail-value"/>
+              <Separator/>
+              <Label text="How to use this report" styleClass="detail-caption"/>
+              <Label text="Use the summary cards to review sales totals, then check the ranking to see which products sold the most. Refresh after recording new sales." wrapText="true" style="-fx-text-fill: #53657c; -fx-font-size: 12px;"/>
+            </VBox>
+          </HBox>
+          <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Note:" style="-fx-font-weight: bold; -fx-text-fill: #596a80;"/>
+            <Label text="Best-seller ranking is calculated from the item summaries saved with completed sales." wrapText="true" style="-fx-text-fill: #718096; -fx-font-size: 11px;"/>
+          </HBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>
