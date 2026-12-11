@@ -1,0 +1,121 @@
+/* StockFlow dark mode. Loaded on top of style.css only when Settings > System Preferences > Dark mode is chosen. */
+.root {
+    -fx-base: #1a2332;
+    -fx-background: #0f1623;
+    -fx-background-color: #0f1623;
+    -fx-control-inner-background: #141d2b;
+    -fx-control-inner-background-alt: #182233;
+    -fx-text-base-color: #e6edf7;
+    -fx-text-inner-color: #e6edf7;
+    -fx-accent: #2a9d7a;
+    -fx-focus-color: #2a9d7a;
+    -fx-faint-focus-color: transparent;
+}
+
+/* page layout */
+.page-root { -fx-background-color: #0f1623; }
+.page-header { -fx-background-color: #1a2332; -fx-border-color: #2b3a52; }
+.bottom-actions { -fx-background-color: #0f1623; }
+.page-title { -fx-text-fill: #e6edf7; }
+
+/* inputs and tables */
+.text-field, .combo-box, .password-field { -fx-border-color: #2b3a52; }
+.table-view { -fx-background-color: #1a2332; -fx-border-color: #2b3a52; }
+.table-view .column-header-background { -fx-background-color: #202c40; }
+.table-view .column-header .label { -fx-text-fill: #aebbd0; }
+
+/* cards */
+.metric-card, .content-card, .product-card { -fx-background-color: #1a2332; -fx-border-color: #2b3a52; }
+.product-card:hover { -fx-border-color: #3a7a64; }
+.cart-row { -fx-background-color: #162030; -fx-border-color: #2b3a52; }
+.card-title { -fx-text-fill: #e6edf7; }
+.muted, .metric-caption, .metric-footnote, .detail-caption { -fx-text-fill: #8fa1ba; }
+.metric-value, .detail-value { -fx-text-fill: #e6edf7; }
+.metric-value-green, .detail-value-large, .price-label { -fx-text-fill: #3ecf9e; }
+.pill-label { -fx-background-color: #1d2b44; -fx-text-fill: #8fb4e8; }
+.stats-card { -fx-background-color: #153a2e; -fx-border-color: #24604b; -fx-text-fill: #5fd6a8; }
+
+/* buttons */
+.secondary-button { -fx-background-color: #243247; -fx-text-fill: #dbe4f0; }
+.secondary-button:hover { -fx-background-color: #2d3d56; }
+.danger-button { -fx-background-color: #3a1e22; -fx-text-fill: #ff8b85; }
+.danger-button:hover { -fx-background-color: #4a2428; }
+.nav-button, .menu-button { -fx-background-color: #1a2332; -fx-border-color: #2b3a52; -fx-text-fill: #e6edf7; }
+.nav-button:hover, .menu-button:hover { -fx-background-color: #1f2c40; -fx-border-color: #3a7a64; }
+
+/* badges */
+.badge-ok { -fx-background-color: #153a2e; -fx-text-fill: #5fd6a8; }
+.badge-low { -fx-background-color: #3d2a14; -fx-text-fill: #f0a860; }
+.badge-urgent { -fx-background-color: #3a1e22; -fx-text-fill: #ff8b85; }
+
+/* icon tiles (old letter icons + new line icons) */
+.metric-icon-green, .icon-tile-green { -fx-background-color: #153a2e; }
+.metric-icon-blue, .icon-tile-blue { -fx-background-color: #17294a; }
+.metric-icon-purple, .icon-tile-purple { -fx-background-color: #261e45; }
+.metric-icon-orange, .icon-tile-orange { -fx-background-color: #3d2a14; }
+.metric-icon-green { -fx-text-fill: #5fd6a8; }
+.metric-icon-blue { -fx-text-fill: #7fb2ff; }
+.metric-icon-purple { -fx-text-fill: #b49cff; }
+.metric-icon-orange { -fx-text-fill: #f0a860; }
+.line-icon-green { -fx-stroke: #5fd6a8; }
+.line-icon-blue { -fx-stroke: #7fb2ff; }
+.line-icon-purple { -fx-stroke: #b49cff; }
+.line-icon-orange { -fx-stroke: #f0a860; }
+
+/* settings page + pop-ups */
+.settings-section { -fx-background-color: #14241f; -fx-border-color: #24473a; }
+.section-caption { -fx-text-fill: #7fb5a0; }
+.settings-dialog { -fx-background-color: #0f1623; }
+.settings-dialog .button-bar { -fx-background-color: #0f1623; }
+.settings-dialog .button { -fx-background-color: #243247; -fx-text-fill: #dbe4f0; }
+.settings-dialog .button:hover { -fx-background-color: #2d3d56; }
+.settings-dialog .button:default { -fx-background-color: #176b55; -fx-text-fill: white; }
+.settings-dialog .button:default:hover { -fx-background-color: #105642; }
+.dialog-heading { -fx-text-fill: #e6edf7; }
+.field-caption { -fx-text-fill: #aebbd0; }
+.error-label { -fx-text-fill: #ff8b85; }
+.ok-label { -fx-text-fill: #5fd6a8; }
+.spinner .text-field { -fx-border-color: transparent; }
+
+/* ---- readability fixes ---- */
+
+/* placeholder text ("e.g. Maria's Sari-Sari Store", "Search Product", ...) was too dark to read */
+.text-input { -fx-prompt-text-fill: #8fa1ba; }
+.combo-box-base .text-field { -fx-prompt-text-fill: #8fa1ba; }
+
+/* every pop-up (alerts like "Resources", Add/Edit product, Delete confirmation) */
+.dialog-pane { -fx-background-color: #0f1623; }
+.dialog-pane > .content.label { -fx-text-fill: #e6edf7; }
+.dialog-pane:header .header-panel { -fx-background-color: #1a2332; }
+.dialog-pane:header .header-panel .label { -fx-text-fill: #e6edf7; }
+.dialog-pane > .button-bar > .container { -fx-background-color: #0f1623; }
+.dialog-pane .button {
+    -fx-background-color: #243247;
+    -fx-text-fill: #dbe4f0;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}
+.dialog-pane .button:hover { -fx-background-color: #2d3d56; }
+.dialog-pane .button:focused { -fx-border-color: #2a9d7a; -fx-border-radius: 8; -fx-border-width: 1.5; }
+.dialog-pane .button:default { -fx-background-color: #176b55; -fx-text-fill: white; }
+.dialog-pane .button:default:hover { -fx-background-color: #105642; }
+.dialog-pane .text-field, .dialog-pane .combo-box { -fx-background-color: #141d2b; -fx-text-fill: #e6edf7; }
+
+/* ---- Resources page cards ---- */
+.resource-card { -fx-background-color: #1b2636; -fx-border-color: #2b3c53; -fx-effect: none; }
+.resource-name { -fx-text-fill: #f1f5f9; }
+.resource-id, .resource-notes, .resource-empty { -fx-text-fill: #94a3b8; }
+.resource-text { -fx-text-fill: #cbd5e1; }
+.resource-status-ok { -fx-text-fill: #34d399; -fx-background-color: #163b35; }
+.resource-status-low { -fx-text-fill: #ff7777; -fx-background-color: #3b242b; }
+.resource-btn { -fx-background-color: #26364b; -fx-text-fill: #f1f5f9; }
+.resource-btn:hover { -fx-background-color: #2f425c; }
+.resource-btn-danger { -fx-background-color: #7f2935; -fx-text-fill: #f1f5f9; }
+.resource-btn-danger:hover { -fx-background-color: #96303e; }
+
+/* header icon buttons (Profile / Settings / Home) */
+.icon-outline { -fx-fill: transparent; -fx-stroke: #dbe4f0; -fx-stroke-width: 1.8; -fx-stroke-line-join: round; }
+.icon-solid { -fx-fill: #dbe4f0; }
+.icon-danger { -fx-fill: transparent; -fx-stroke: #ff8b85; -fx-stroke-width: 1.9; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+

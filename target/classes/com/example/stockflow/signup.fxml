@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.stockflow.SignUpController" alignment="CENTER" spacing="12"
+      prefWidth="495" prefHeight="700" style="-fx-background-color: #f4f6f8;">
+    <padding><Insets top="30" right="48" bottom="30" left="48"/></padding>
+    <Label text="Create your account" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #244b3b;" />
+    <Label text="Set up your StockPos login." style="-fx-text-fill: #667085;" />
+    <VBox spacing="7" maxWidth="360">
+        <Label text="Username"/><TextField fx:id="usernameField" promptText="Choose a username" prefHeight="40" />
+        <Label text="Email (optional)"/><TextField fx:id="emailField" promptText="you@example.com" prefHeight="40" />
+        <Label text="Password"/><PasswordField fx:id="passwordField" promptText="At least 4 characters" prefHeight="40" />
+        <Label text="Confirm password"/><PasswordField fx:id="confirmPasswordField" promptText="Re-enter password" prefHeight="40" />
+        <Label fx:id="messageLabel" wrapText="true" style="-fx-text-fill: #b42318;" />
+        <Button text="Create Account" onAction="#handleSignUp" maxWidth="Infinity" prefHeight="44"
+                style="-fx-background-color: #26734d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;" />
+        <HBox alignment="CENTER" spacing="5"><Label text="Already registered?"/><Hyperlink text="Back to sign in" onAction="#handleBackToLogin"/></HBox>
+    </VBox>
+</VBox>
