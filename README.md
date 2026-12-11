@@ -40,7 +40,7 @@ Before running the application, make sure you have:
 The project includes sample product, sales, resource, settings, and user data stored in the data/ folder.
 
 Sample account: 
- - Username: Y0NAE
+ - Username: y0nae
  - Password: 1234
 
 Product and sales information are stored in local TSV files. Account-specific data is stored in separate folders under data/accounts/.
